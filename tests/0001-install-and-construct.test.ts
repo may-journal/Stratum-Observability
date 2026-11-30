@@ -9,9 +9,23 @@ import * as newRelic from '../src/plugins/new-relic';
 import { globalWindow, PRODUCT_NAME, PRODUCT_VERSION, STRATUM_LIBRARY_VERSION_PLACEHOLDER } from './utils/constants';
 import { createSampleService, createService, getPublishers, isUuid, mockCrypto, resetStratum } from './utils/helpers';
 
-const PLUGIN_ENTRY_POINTS = readdirSync(new URL('../src/plugins', import.meta.url))
-  .sort()
-  .map((folder) => `./plugins/${folder}`);
+const PLUGIN_FOLDERS = readdirSync(new URL('../src/plugins', import.meta.url), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort();
+const PLUGIN_ENTRY_POINTS = PLUGIN_FOLDERS.map((folder) => `./plugins/${folder}`);
+const NEW_RELIC_FOLDER = 'new-relic';
+
+/** Turns a plugin folder name into the prefix its exports carry, as `data-layer` gives `DataLayer`. */
+function exportPrefix(folder: string): string {
+  return folder.replace(/(?:^|-)(\w)/g, (_match, letter: string) => letter.toUpperCase());
+}
+
+/** Lists the exports that carry the export prefix of one of the named plugin folders. */
+function exportsNamedFor(exported: object, folders: string[]): string[] {
+  const prefixes = folders.map(exportPrefix);
+  return Object.keys(exported).filter((name) => prefixes.some((prefix) => name.includes(prefix)));
+}
 
 describe('0001 Install and Construct', () => {
   beforeEach(() => {
@@ -27,9 +41,10 @@ describe('0001 Install and Construct', () => {
 
     expect(Object.keys(exports).sort()).toStrictEqual(['.', ...PLUGIN_ENTRY_POINTS]);
     expect(core.StratumService).toBeDefined();
-    expect(Object.keys(core).filter((name) => /NewRelic|BrowserConsole/.test(name))).toStrictEqual([]);
+    expect(exportsNamedFor(core, PLUGIN_FOLDERS)).toStrictEqual([]);
     expect(newRelic.NewRelicPluginFactory).toBeDefined();
-    expect(Object.keys(newRelic).filter((name) => /Plus|BrowserConsole/.test(name))).toStrictEqual([]);
+    const otherFolders = PLUGIN_FOLDERS.filter((folder) => folder !== NEW_RELIC_FOLDER);
+    expect(exportsNamedFor(newRelic, otherFolders)).toStrictEqual([]);
   });
 
   it('0001.2 the service reports the product name, the product version and the library version', () => {

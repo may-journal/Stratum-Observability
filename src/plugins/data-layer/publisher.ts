@@ -23,7 +23,7 @@ export class DataLayerPublisher extends BasePublisher<DataLayerEntry> {
 
   /**
    * Maps the snapshot to the entry a tag manager reads.
-   * The entry holds a fixed event name, the event data and the product it came from.
+   * The entry holds a fixed event name, the event's key, id and type, and the product it came from.
    */
   getEventOutput(_event: BaseEventModel, snapshot: StratumSnapshot): DataLayerEntry {
     return {
@@ -34,9 +34,14 @@ export class DataLayerPublisher extends BasePublisher<DataLayerEntry> {
 
   /**
    * The data layer lives on the page, so the publisher only runs in a browser.
+   * A global of that name holding anything but an array belongs to other code, so the publisher leaves it alone.
    */
   async isAvailable(): Promise<boolean> {
-    return typeof window !== 'undefined';
+    if (typeof window === 'undefined') {
+      return false;
+    }
+    const layer = Reflect.get(window, this.layerName);
+    return layer === undefined || layer === null || Array.isArray(layer);
   }
 
   /**

@@ -292,6 +292,8 @@ import { DataLayerPluginFactory } from '@capitalone/stratum-observability/plugin
 const dataLayerPlugin = DataLayerPluginFactory();
 ```
 
+Stratum registers one plugin per name, so a service takes one data layer plugin.
+
 ## Contributing
 
 We welcome and appreciate your contributions!

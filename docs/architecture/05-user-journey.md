@@ -95,4 +95,4 @@ Numbers match the callout table.
 | 13  | [0111](../requirements/0111-plugin-new-relic-interactions.md): 0111.1 to 0111.4.    | Screen  | Queryable in New Relic.                              |
 | 14  | [0121](../requirements/0121-plugin-new-relic-plus-events.md): 0121.1 to 0121.5.     | Screen  | Typed New Relic events with prefixed context.        |
 | 15  | [0010](../requirements/0010-engine-debug-log.md): 0010.1 and 0010.2.                | Screen  | Explains dropped items and skipped publishers.       |
-| 16  | [0131](../requirements/0131-plugin-data-layer-entries.md): 0131.1 to 0131.4.        | Screen  | Tag managers see every event.                        |
+| 16  | [0131](../requirements/0131-plugin-data-layer-entries.md): 0131.1 to 0131.5.        | Screen  | Tag managers see every event.                        |

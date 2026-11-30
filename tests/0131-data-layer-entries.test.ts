@@ -65,4 +65,13 @@ describe('0131 Data Layer Entries', () => {
     vi.stubGlobal(WINDOW_GLOBAL, undefined);
     expect(await new DataLayerPublisher().isAvailable()).toBe(false);
   });
+
+  it('0131.5 Stratum reports the named array unavailable and the global keeps its value', async () => {
+    const taken = { track: vi.fn() };
+    vi.stubGlobal(CUSTOM_LAYER_NAME, taken);
+
+    expect(await new DataLayerPublisher(CUSTOM_LAYER_NAME).isAvailable()).toBe(false);
+    expect(await createDataLayerService(CUSTOM_LAYER_NAME).publish(1)).toBe(false);
+    expect(Reflect.get(globalThis, CUSTOM_LAYER_NAME)).toBe(taken);
+  });
 });

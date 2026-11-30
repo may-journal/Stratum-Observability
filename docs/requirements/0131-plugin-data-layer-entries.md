@@ -34,3 +34,8 @@ events published with the data layer plugin in a browser
    1. GIVEN App developer has the data layer plugin outside a browser window
       1. WHEN Stratum checks the data layer destination
          1. THEN Stratum reports the data layer destination unavailable
+5. Taken name means unavailable
+   1. GIVEN App developer has the data layer plugin named for a global that holds no array
+      1. WHEN Stratum checks the destination under that name
+         1. THEN Stratum reports the named array unavailable
+         2. THEN the global keeps its value
