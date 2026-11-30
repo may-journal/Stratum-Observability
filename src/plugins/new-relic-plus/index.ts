@@ -1,27 +1,17 @@
 import { BasePlugin } from '../../base';
 import type { PluginContext, PluginFactory } from '../../types';
+import { NEW_RELIC_PLUGIN_NAME } from '../new-relic/constants';
 import { NewRelicPublisher } from '../new-relic/publisher';
 import { NewRelicEventType } from './constants';
 import { NewRelicApiResponseEventModel, NewRelicErrorEventModel, NewRelicEventModel } from './model';
 import type { NewRelicPluginOptions } from './types';
 
 /**
- * New Relic+ plugin
- *
- * This plugin is an extension of the base New Relic plugin that
- * adds support for defining custom NR-only event types within your
- * Stratum catalog in addition to streaming interaction events to New Relic.
- *
- * This plugin adds 3 new event types:
- *   - General NR event
- *   - API response
- *   - Error event
- *
- * Use this plugin instead of NewRelicPlugin if you would like to publish
- * application-specific New Relic events. Otherwise, use the base plugin.
+ * NewRelicPlusPlugin extends the base New Relic plugin with custom NR-only event types in your Stratum catalog.
+ * It adds general NR, API response and error event types for application-specific events, which the base plugin does not publish.
  */
 export class NewRelicPlusPlugin extends BasePlugin<PluginContext, NewRelicPluginOptions> {
-  name = 'newRelic'; // Same as NewRelicPlugin to prevent loading both plugins simultaneously
+  name = NEW_RELIC_PLUGIN_NAME;
   eventTypes = {
     [NewRelicEventType.API_RESPONSE]: NewRelicApiResponseEventModel,
     [NewRelicEventType.ERROR]: NewRelicErrorEventModel,

@@ -1,13 +1,15 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
+    "declaration": false,
+    "declarationDir": null,
     "paths": {
       "@": ["../src"],
       "@plugins/*": ["../src/plugins/*"],
       "@types": ["../src/types"]
     },
-    "rootDir": ".."
+    "rootDir": "..",
+    "types": ["node"]
   },
   "include": ["."]
 }

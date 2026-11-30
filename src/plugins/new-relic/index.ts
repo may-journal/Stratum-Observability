@@ -1,15 +1,14 @@
 import { BasePlugin } from '../../base';
 import type { PluginFactory } from '../../types';
+import { NEW_RELIC_PLUGIN_NAME } from './constants';
 import { NewRelicPublisher } from './publisher';
 
 /**
- * New Relic plugin
- *
- * Use this plugin to send existing Stratum Catalog events to New Relic.
+ * NewRelicPlugin sends existing Stratum Catalog events to New Relic.
  * This enables near real-time dashboards and alerting.
  */
 export class NewRelicPlugin extends BasePlugin<never, never> {
-  name = 'newRelic';
+  name = NEW_RELIC_PLUGIN_NAME;
   publishers = [new NewRelicPublisher()];
 }
 
@@ -21,4 +20,5 @@ export class NewRelicPlugin extends BasePlugin<never, never> {
  */
 export const NewRelicPluginFactory: PluginFactory<NewRelicPlugin> = () => new NewRelicPlugin();
 
+export * from './constants';
 export * from './publisher';

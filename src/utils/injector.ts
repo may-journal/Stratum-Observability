@@ -1,17 +1,20 @@
 import { BaseEventModel, type BasePublisher } from '../base';
-import { GLOBAL_LISTENER_KEY } from '../constants';
-import type { EventId, EventTypeModelMap, GenericPlugin, RegisteredPlugins, StratumSnapshotListenerFn } from '../types';
+import { BASE_EVENT_TYPE, GLOBAL_LISTENER_KEY } from '../constants';
+import type {
+  EventId,
+  EventTypeModelMap,
+  GenericPlugin,
+  RegisteredPlugins,
+  StratumLogger,
+  StratumSnapshotListenerFn
+} from '../types';
 import { AbTestManager } from './ab-test-manager';
 import { generateDefaultSessionId, Logger } from './env';
 import { normalizeToArray } from './general';
 
 /**
- * DI-like utility class that is created in the Stratum service.
- * This class instance serves as a singleton within each service instance and
- * is passed into registered publishers and event models.
- *
- * Contains any shared data that should be accessible across the service instance
- * lifetime.
+ * Injector is a DI-like utility class created in the Stratum service as a singleton passed into registered publishers and event models.
+ * It holds any shared data that should be accessible across the service instance lifetime.
  */
 export class Injector {
   /**
@@ -21,7 +24,7 @@ export class Injector {
    * The static key is replaced by Rollup with the dynamic package.json
    * version at compile.
    */
-  readonly version = '__stratumLibraryVersion__';
+  readonly version: string = '__stratumLibraryVersion__';
 
   /**
    * Map of event type to aan EventModel class used to
@@ -31,7 +34,7 @@ export class Injector {
    * added to this mapping.
    */
   readonly eventTypeModelMap: EventTypeModelMap = {
-    base: { model: BaseEventModel }
+    [BASE_EVENT_TYPE]: { model: BaseEventModel }
   };
 
   /**
@@ -90,10 +93,10 @@ export class Injector {
    */
   productVersion: string;
 
-  constructor(productName: string, productVersion: string) {
+  constructor(productName: string, productVersion: string, logger?: StratumLogger) {
     this.productName = productName;
     this.productVersion = productVersion;
-    this.logger = new Logger();
+    this.logger = new Logger(logger);
     this.stratumSessionId = generateDefaultSessionId();
   }
 
@@ -117,18 +120,9 @@ export class Injector {
   }
 
   /**
-   * Register a plugin and underlying models/publishers.
-   *
-   * This function is responsible for populating new eventTypes within eventTypeModelMap
-   * returns a flat list of publishers that need to be registered within the service.
-   *
-   * For each publisher model:
-   *   1. Attaches the respective `pluginName` value to the property of the instance
-   *   2. Overrides the acceptedEventModels property of the instance to restrict received
-   *       event models to only those provided by the plugin.
-   *
+   * Register a plugin and its models and publishers, populating new eventTypes within eventTypeModelMap.
    * @param {GenericPlugin} plugin - Plugin to register
-   * @return Plugin output
+   * @return A flat list of publishers to register within the service
    */
   registerPlugin(plugin: GenericPlugin): { publishers: BasePublisher[] } {
     const publishers: BasePublisher[] = [];
@@ -154,8 +148,8 @@ export class Injector {
 
     normalizeToArray(plugin.publishers).forEach((publisher) => {
       /**
-       * If acceptedEventModels array is not specified, restrict acceptedEventModels of all
-       * publishers to the plugin-specific events models.
+       * Without a specified acceptedEventModels array, restrict every publisher to the plugin-specific event models.
+       * Each publisher also gets the respective `pluginName` value attached.
        */
       if (!Array.isArray(publisher.acceptedEventModels)) {
         publisher.acceptedEventModels = acceptedEventModels;

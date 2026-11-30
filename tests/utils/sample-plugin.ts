@@ -3,11 +3,15 @@ import { vi } from 'vitest';
 import { BaseEventModel, BasePlugin, BasePublisher } from '@';
 
 /**
- * Constants & types
+ * This section holds the constants and types shared by the sample plugins.
  */
 
 export const PLUGIN_A_NAME = 'pluginA';
 export const PLUGIN_B_NAME = 'pluginB';
+
+export const VAR1 = 'var1';
+export const VAR2 = 'var2';
+export const DEFAULT_VAR1 = 'default';
 
 export enum SampleEventType {
   A = 'a',
@@ -28,6 +32,8 @@ export interface PluginBOptions {
   apiKey: string;
 }
 
+export const PLUGIN_B_OPTIONS: PluginBOptions = { versionNumber: 1, apiKey: 'abc123' };
+
 export interface PluginBFactoryOptions {
   pluginOptions: PluginBOptions;
   acceptedEventModels?: BasePublisher['acceptedEventModels'];
@@ -46,7 +52,7 @@ export interface BEvent extends CatalogEvent<SampleEventType.B> {
 }
 
 /**
- * Models
+ * These models extend the base event model for the sample plugins.
  */
 
 export class EmptyModel extends BaseEventModel {}
@@ -54,7 +60,7 @@ export class AModel extends BaseEventModel<AEvent> {}
 export class BModel extends BaseEventModel<BEvent> {}
 
 /**
- * Publishers
+ * These publishers extend the base publisher for the sample plugins.
  */
 
 export const samplePublisherSdk = vi.fn();
@@ -84,7 +90,7 @@ export class SamplePublisher extends BasePublisher {
 }
 
 /**
- * Plugin definitions
+ * These definitions build the sample plugins from the models and publishers.
  */
 
 export class PluginA extends BasePlugin<PluginAContext, PluginAOptions> {
@@ -97,7 +103,7 @@ export class PluginA extends BasePlugin<PluginAContext, PluginAOptions> {
   };
 
   context = {
-    var1: 'default',
+    var1: DEFAULT_VAR1,
     var2: undefined
   };
 
