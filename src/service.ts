@@ -72,7 +72,7 @@ export class StratumService {
    * @param {StratumServiceOptions} options - Incoming options used to initialize StratumService
    */
   constructor(options: StratumServiceOptions) {
-    this.injector = new Injector(options.productName, options.productVersion);
+    this.injector = new Injector(options.productName, options.productVersion, options.logger);
 
     if (options.plugins) {
       this.addPlugin(options.plugins);

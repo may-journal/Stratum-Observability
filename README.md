@@ -270,6 +270,22 @@ export class SimplePublisher extends BasePublisher<ExternalEventSchema> {
 }
 ```
 
+## Custom logger
+
+Stratum writes its log messages to the console while debug mode is enabled. To route them to your own logger instead, pass a `logger` when creating the service. It receives every message, whether or not debug mode is enabled.
+
+A logger is any object with `debug`, `warn`, `info`, `trace` and `error` methods, such as the built-in `console` or most logging libraries.
+
+```javascript
+const stratumService = new StratumService({
+  productName: 'stratumExampleApp',
+  productVersion: '1.0.0',
+  logger: myLogger
+});
+```
+
+Plugins and publishers can write to the same logger through `injector.logger`.
+
 ## Contributing
 We welcome and appreciate your contributions! 
 

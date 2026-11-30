@@ -22,6 +22,8 @@ import {
   getStratumGlobalConfig,
   INVALID_SAMPLE_CATALOG,
   isUuid,
+  LOG_LEVELS,
+  mockLogger,
   PluginA,
   PluginAFactory,
   PluginB,
@@ -243,19 +245,58 @@ describe('util functions', () => {
     });
 
     describe('Logger', () => {
-      it('should execute console.debug only if debugModeEnabled', () => {
+      it.each(LOG_LEVELS)('should execute console.%s only if debugModeEnabled', (level) => {
         const logger = new Logger();
-        const loggerSpy = vi.spyOn(console, 'debug').mockImplementation(() => {});
+        const loggerSpy = vi.spyOn(console, level).mockImplementation(() => {});
         const str = 'teststring';
 
-        logger.debug(str);
+        logger[level](str);
         expect(loggerSpy).toHaveBeenCalledTimes(0);
 
         enableDebugMode(true);
 
-        logger.debug(str);
+        logger[level](str);
         expect(loggerSpy).toHaveBeenCalledTimes(1);
         expect(loggerSpy).toHaveBeenCalledWith('[Stratum]', str);
+      });
+
+      it.each(LOG_LEVELS)('should pass %s messages to a provided logger instead of the console', (level) => {
+        const custom = mockLogger();
+        const logger = new Logger(custom);
+        const loggerSpy = vi.spyOn(console, level).mockImplementation(() => {});
+        const str = 'foobar';
+
+        logger[level](str, 1);
+        enableDebugMode(true);
+        logger[level](str, 2);
+
+        expect(custom[level]).toHaveBeenCalledTimes(2);
+        expect(custom[level]).toHaveBeenNthCalledWith(1, str, 1);
+        expect(custom[level]).toHaveBeenNthCalledWith(2, str, 2);
+        for (const other of LOG_LEVELS.filter((l) => l !== level)) {
+          expect(custom[other]).toHaveBeenCalledTimes(0);
+        }
+        expect(loggerSpy).toHaveBeenCalledTimes(0);
+      });
+
+      it.each(LOG_LEVELS)('should not throw if the %s method of a provided logger throws', (level) => {
+        const custom = mockLogger();
+        custom[level].mockImplementation(() => {
+          throw new Error('logger failed');
+        });
+        const logger = new Logger(custom);
+
+        expect(() => logger[level]('foobar')).not.toThrow();
+        expect(custom[level]).toHaveBeenCalledTimes(1);
+      });
+
+      it('should handle the rejection if an async provided logger rejects', () => {
+        const rejection = Promise.reject(new Error('logger rejected'));
+        const catchSpy = vi.spyOn(rejection, 'catch');
+        const logger = new Logger({ ...mockLogger(), error: () => rejection });
+
+        expect(() => logger.error('foobar')).not.toThrow();
+        expect(catchSpy).toHaveBeenCalledTimes(1);
       });
     });
 

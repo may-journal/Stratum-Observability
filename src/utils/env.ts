@@ -1,5 +1,5 @@
 import { DEBUG_KEY, GLOBAL_LISTENER_KEY, STORED_SESSION_ID_KEY } from '../constants';
-import type { StratumSnapshotListenerFn } from '../types';
+import type { StratumLogger, StratumSnapshotListenerFn } from '../types';
 import { isDefined } from './general';
 
 /**
@@ -88,18 +88,75 @@ export function generateDefaultSessionId(): string {
 }
 
 /**
- * Utility class to write to the console.
+ * Swallows the rejection of an async application logger, which
+ * should never interrupt Stratum.
+ */
+function ignoreLoggerFailure(): void {}
+
+/**
+ * Utility class to write log messages.
  *
  * This class serves as a layer so that logs emitted throughout
- * the package are subject to debug mode checks.
+ * the package go to the application-provided logger, if any, and are
+ * otherwise subject to debug mode checks before reaching the console.
  */
-export class Logger {
+export class Logger implements StratumLogger {
   /**
-   * Write warnings to the console only if debug mode is enabled
+   * @param {StratumLogger} custom - Optional application-provided logger that
+   *  receives all messages in place of the console
+   */
+  constructor(private readonly custom?: StratumLogger) {}
+
+  /**
+   * Log a debug message
    */
   debug(...args: unknown[]) {
-    if (debugModeEnabled()) {
-      console.debug('[Stratum]', ...args);
+    this.write('debug', args);
+  }
+
+  /**
+   * Log a warning
+   */
+  warn(...args: unknown[]) {
+    this.write('warn', args);
+  }
+
+  /**
+   * Log an informational message
+   */
+  info(...args: unknown[]) {
+    this.write('info', args);
+  }
+
+  /**
+   * Log a trace message
+   */
+  trace(...args: unknown[]) {
+    this.write('trace', args);
+  }
+
+  /**
+   * Log an error
+   */
+  error(...args: unknown[]) {
+    this.write('error', args);
+  }
+
+  /**
+   * Pass the message to the matching method of the application-provided
+   * logger, if any. Otherwise, write it to the console only if debug mode
+   * is enabled
+   */
+  private write(level: keyof StratumLogger, args: unknown[]) {
+    if (this.custom) {
+      try {
+        // An async logger can still reject after it returns, so its promise is settled here too
+        Promise.resolve(this.custom[level](...args)).catch(ignoreLoggerFailure);
+      } catch {
+        // A failing application logger should never interrupt Stratum
+      }
+    } else if (debugModeEnabled()) {
+      console[level]('[Stratum]', ...args);
     }
   }
 }

@@ -49,3 +49,9 @@ export function removeAllPublishers(stratum: StratumService) {
 export function mockSessionId(id?: string) {
   sessionStorage.setItem(STORED_SESSION_ID_KEY, id ? id : SESSION_ID);
 }
+
+export const LOG_LEVELS = ['debug', 'warn', 'info', 'trace', 'error'] as const;
+
+export function mockLogger() {
+  return { debug: vi.fn(), warn: vi.fn(), info: vi.fn(), trace: vi.fn(), error: vi.fn() };
+}

@@ -21,6 +21,7 @@ import {
   getPublishers,
   getStratumGlobalConfig,
   METADATA_CATALOG_ID,
+  mockLogger,
   PluginAFactory,
   PRODUCT_NAME,
   PRODUCT_VERSION,
@@ -288,6 +289,20 @@ describe('stratum service base functionality', () => {
       const result = await stratum.publishFromCatalog(DEFAULT_CATALOG_ID, 'unknownkey');
       expect(result).toBe(false);
       expect(warnSpy).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('custom logger', () => {
+    it('should send debug messages to the logger passed in the service options', async () => {
+      const logger = mockLogger();
+      const consoleSpy = vi.spyOn(console, 'debug').mockImplementation(() => {});
+      stratum = new StratumService({ productName: PRODUCT_NAME, productVersion: PRODUCT_VERSION, logger });
+
+      const result = await stratum.publish('unknownkey');
+
+      expect(result).toBe(false);
+      expect(logger.debug).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('unknownkey'));
+      expect(consoleSpy).toHaveBeenCalledTimes(0);
     });
   });
 
