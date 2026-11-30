@@ -19,11 +19,13 @@ events published with the data layer plugin in a browser
    2. GIVEN a catalog
       1. WHEN I publish a key on a page that has a data layer
          1. THEN the data layer ends with one entry named for Stratum
-         2. THEN the entry holds the event and my product
+         2. THEN the entry holds the event
+         3. THEN the entry names my product
 2. Missing data layer is created
    1. GIVEN App developer has the data layer plugin on a page with no data layer yet
       1. WHEN I publish a key before any data layer exists
-         1. THEN the plugin creates the data layer and pushes the entry
+         1. THEN the plugin creates the data layer
+         2. THEN the plugin pushes the entry
 3. Named array gets the entry
    1. GIVEN App developer has the data layer plugin set to another array name
       1. WHEN I publish a key after naming another array

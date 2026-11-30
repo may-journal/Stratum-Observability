@@ -38,13 +38,17 @@ describe('0131 Data Layer Entries', () => {
     vi.stubGlobal(DEFAULT_DATA_LAYER_NAME, [existing]);
 
     expect(await createDataLayerService().publish(1)).toBe(true);
-    expect(Reflect.get(globalThis, DEFAULT_DATA_LAYER_NAME)).toEqual([existing, EXPECTED_ENTRY]);
+    const layer: DataLayerEntry[] = Reflect.get(globalThis, DEFAULT_DATA_LAYER_NAME);
+    expect(layer).toEqual([existing, EXPECTED_ENTRY]);
+    expect(layer[1].stratum).toMatchObject({ id: BASE_CATALOG[1].id, eventType: BASE_CATALOG[1].eventType });
+    expect(layer[1].stratum).toMatchObject({ productName: PRODUCT_NAME, productVersion: PRODUCT_VERSION });
   });
 
   it('0131.2 the plugin creates the data layer and pushes the entry', async () => {
     vi.stubGlobal(DEFAULT_DATA_LAYER_NAME, undefined);
 
     expect(await createDataLayerService().publish(1)).toBe(true);
+    expect(Array.isArray(Reflect.get(globalThis, DEFAULT_DATA_LAYER_NAME))).toBe(true);
     expect(Reflect.get(globalThis, DEFAULT_DATA_LAYER_NAME)).toEqual([EXPECTED_ENTRY]);
   });
 
