@@ -92,4 +92,4 @@ Numbers match the callout table.
 | 12  | [0101](../requirements/0101-plugin-browser-console-output.md): 0101.1.              | Screen  | Instant feedback in developer tools.                 |
 | 13  | [0111](../requirements/0111-plugin-new-relic-interactions.md): 0111.1 to 0111.4.    | Screen  | Queryable in New Relic.                              |
 | 14  | [0121](../requirements/0121-plugin-new-relic-plus-events.md): 0121.1 to 0121.5.     | Screen  | Typed New Relic events with prefixed context.        |
-| 15  | [0010](../requirements/0010-engine-debug-log.md): 0010.1 and 0010.2.                | Screen  | Explains dropped items and skipped publishers.       |
+| 15  | [0010](../requirements/0010-engine-debug-log.md): 0010.1 to 0010.7.                 | Screen  | Explains dropped items and skipped publishers.       |

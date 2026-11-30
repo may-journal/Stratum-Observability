@@ -8,6 +8,7 @@ import {
   DEBUG_KEY,
   GLOBAL_LISTENER_KEY,
   Injector,
+  LOG_LEVEL,
   Logger,
   RegisteredStratumCatalog,
   STORED_SESSION_ID_KEY,
@@ -82,14 +83,12 @@ export function isUuid(uuid: string) {
   return regExp.test(uuid);
 }
 
-const DEBUG_METHOD = 'debug';
-
 /**
  * Silences Stratum's debug logger and returns its spy, to assert on the
  * lines it would write.
  */
 export function spyOnDebugLog() {
-  return vi.spyOn(Logger.prototype, DEBUG_METHOD).mockImplementation(() => {});
+  return vi.spyOn(Logger.prototype, LOG_LEVEL.DEBUG).mockImplementation(() => {});
 }
 
 /**
@@ -97,7 +96,7 @@ export function spyOnDebugLog() {
  * lines a user would see.
  */
 export function spyOnConsoleDebug() {
-  return vi.spyOn(console, DEBUG_METHOD).mockImplementation(() => {});
+  return vi.spyOn(console, LOG_LEVEL.DEBUG).mockImplementation(() => {});
 }
 
 export function spyOnPublish(publisher: BasePublisher) {
