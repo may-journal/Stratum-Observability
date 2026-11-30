@@ -186,7 +186,10 @@ export class StratumService {
    * queued if this check does not pass.
    * 2. Check `isAvailable`. If unavailable, the publisher is skipped.
    * 3. Map the model content to a format that can be sent to the publisher.
-   * 3. Send mapped content to the publisher's `publish` method.
+   * 4. Send mapped content to the publisher's `publish` method.
+   *
+   * If a publisher throws or rejects in any of these steps, the error is logged in
+   * debug mode and the returned promise resolves with `false`.
    *
    * @param {string} catalogId - Id of catalog to publish search for the key from
    * @param {CatalogKey} key - Key of catalog item to publish
@@ -242,18 +245,24 @@ export class StratumService {
         (publisher) =>
           new Promise<void>((resolve, reject) => {
             queueMicrotask(async () => {
-              const internalSnapshot = cloneStratumSnapshot(snapshot);
-              internalSnapshot.eventOptions = populateDynamicEventOptions(publisher, options);
-              const isAvailable = await publisher.isAvailable(model, internalSnapshot);
-              if (isAvailable) {
-                const content = publisher.getEventOutput(model, internalSnapshot);
-                await publisher.publish(content, internalSnapshot);
-                resolve();
-              } else {
-                this.injector.logger.debug(
-                  `Unable to publish "${key}": Publisher "${publisher.name}" is not available`
-                );
-                reject();
+              try {
+                const internalSnapshot = cloneStratumSnapshot(snapshot);
+                internalSnapshot.eventOptions = populateDynamicEventOptions(publisher, options);
+                const isAvailable = await publisher.isAvailable(model, internalSnapshot);
+                if (isAvailable) {
+                  const content = publisher.getEventOutput(model, internalSnapshot);
+                  await publisher.publish(content, internalSnapshot);
+                  resolve();
+                } else {
+                  this.injector.logger.debug(
+                    `Unable to publish "${key}": Publisher "${publisher.name}" is not available`
+                  );
+                  reject();
+                }
+              } catch (error) {
+                // A publisher that throws must still settle the promise, or publish() would never resolve
+                this.injector.logger.debug(`Unable to publish "${key}": Publisher "${publisher.name}" threw`, error);
+                reject(error);
               }
             });
           })

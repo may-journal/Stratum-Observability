@@ -289,6 +289,29 @@ describe('stratum service base functionality', () => {
       expect(result).toBe(false);
       expect(warnSpy).toHaveBeenCalledTimes(1);
     });
+
+    it('should resolve false and warn if a publisher throws while publishing', async () => {
+      const warnSpy = vi.spyOn(Logger.prototype, 'debug');
+      const error = new Error('publisher failed');
+      vi.spyOn(SamplePublisher.prototype, 'publish').mockRejectedValue(error);
+      const result = await stratum.publish(1);
+      expect(result).toBe(false);
+      expect(warnSpy).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('publisher-a'), error);
+    });
+
+    it('should resolve false if a publisher throws while checking availability', async () => {
+      vi.spyOn(SamplePublisher.prototype, 'isAvailable').mockRejectedValue(new Error('unavailable'));
+      const result = await stratum.publish(1);
+      expect(result).toBe(false);
+    });
+
+    it('should resolve false if a publisher throws while mapping the event output', async () => {
+      vi.spyOn(SamplePublisher.prototype, 'getEventOutput').mockImplementation(() => {
+        throw new Error('mapping failed');
+      });
+      const result = await stratum.publish(1);
+      expect(result).toBe(false);
+    });
   });
 
   describe('ab test manager', () => {
