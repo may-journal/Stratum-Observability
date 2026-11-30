@@ -32,7 +32,8 @@ events published with the beacon plugin
    1. GIVEN App developer has the beacon plugin
    2. GIVEN a collector that cannot be reached
       1. WHEN the keepalive request fails
-         1. THEN the publish reports failure and nothing is thrown into my app
+         1. THEN the publish reports failure
+         2. THEN nothing is thrown into my app
 5. No transport means unavailable
    1. GIVEN App developer has the beacon plugin in a runtime with neither beacons nor requests
       1. WHEN Stratum checks the collector destination

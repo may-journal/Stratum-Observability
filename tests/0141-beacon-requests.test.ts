@@ -79,7 +79,9 @@ describe('0141 Beacon Requests', () => {
     vi.stubGlobal(NAVIGATOR_GLOBAL, {});
     const fetchSpy = stubFetch(Promise.reject(new Error('collector unreachable')));
 
-    expect(await createBeaconService().publish(1)).toBe(false);
+    const publishing = createBeaconService().publish(1);
+
+    await expect(publishing).resolves.toBe(false);
     expect(fetchSpy).toHaveBeenCalledOnce();
   });
 
