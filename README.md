@@ -280,6 +280,22 @@ export class SimplePublisher extends BasePublisher<ExternalEventSchema> {
 }
 ```
 
+## Custom logger
+
+Stratum writes its log lines to the console while the tab's debug flag is on.
+Pass a `logger` to send every line to your own logger instead.
+A logger is any object with `debug`, `warn`, `info`, `trace` and `error` methods, such as `console` or most logging libraries.
+
+```ts
+const stratumService = new StratumService({
+  productName: 'stratumExampleApp',
+  productVersion: '1.0.0',
+  logger: myLogger
+});
+```
+
+Plugins and publishers write to the same logger through `injector.logger`.
+
 ## Contributing
 
 We welcome and appreciate your contributions!

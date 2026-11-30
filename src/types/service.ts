@@ -31,4 +31,22 @@ export interface StratumServiceOptions {
    * Plugins can be used to leverage the catalog functionality in new ways.
    */
   plugins?: GenericPlugin | GenericPlugin[];
+
+  /**
+   * Logger that receives every debug line Stratum writes, in place of the console.
+   * When omitted, lines go to the console only while debug mode is on.
+   */
+  logger?: StratumLogger;
+}
+
+/**
+ * Shape of a logger an application can hand to Stratum, which `console` and most logging libraries satisfy.
+ * Plugins and publishers write to the same logger through `injector.logger`.
+ */
+export interface StratumLogger {
+  debug(...args: unknown[]): void;
+  warn(...args: unknown[]): void;
+  info(...args: unknown[]): void;
+  trace(...args: unknown[]): void;
+  error(...args: unknown[]): void;
 }
