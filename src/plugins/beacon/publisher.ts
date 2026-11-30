@@ -46,17 +46,31 @@ export class BeaconPublisher extends BasePublisher<string> {
    * A failed request or an error status rejects, which the service reports as a failed publish.
    */
   async publish(content: string): Promise<void> {
-    if (canQueueBeacon() && navigator.sendBeacon(this.url, new Blob([content], { type: BEACON_CONTENT_TYPE }))) {
+    if (this.queueBeacon(content)) {
       return;
     }
-    const response = await fetch(this.url, {
-      body: content,
-      headers: { 'Content-Type': BEACON_CONTENT_TYPE },
-      keepalive: true,
-      method: 'POST'
+    const request = { body: content, headers: { 'Content-Type': BEACON_CONTENT_TYPE }, method: 'POST' };
+    const response = await fetch(this.url, { ...request, keepalive: true }).catch(() => {
+      // Beacons and keepalive requests share one size quota, so a plain request gets one more try.
+      return fetch(this.url, request);
     });
     if (!response.ok) {
       throw new Error(`Collector answered ${response.status}`);
+    }
+  }
+
+  /**
+   * Whether the browser took the beacon.
+   * Some browsers throw where others refuse, and both mean the keepalive request must carry the event.
+   */
+  private queueBeacon(content: string): boolean {
+    if (!canQueueBeacon()) {
+      return false;
+    }
+    try {
+      return navigator.sendBeacon(this.url, new Blob([content], { type: BEACON_CONTENT_TYPE }));
+    } catch {
+      return false;
     }
   }
 }

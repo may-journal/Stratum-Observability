@@ -305,6 +305,10 @@ import { BeaconPluginFactory } from '@capitalone/stratum-observability/plugins/b
 const beaconPlugin = BeaconPluginFactory({ url: 'https://collector.example.com/events' });
 ```
 
+A collector on another origin must answer the CORS preflight for a JSON `POST`.
+The browser drops a queued beacon whose preflight fails, and the publish still reports success.
+Stratum registers one plugin per name, so a service takes one beacon plugin.
+
 ## Contributing
 
 We welcome and appreciate your contributions!

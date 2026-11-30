@@ -82,7 +82,7 @@ describe('0141 Beacon Requests', () => {
     const publishing = createBeaconService().publish(1);
 
     await expect(publishing).resolves.toBe(false);
-    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
   });
 
   it('0141.6 the publish reports failure for the refused event', async () => {
@@ -91,6 +91,34 @@ describe('0141 Beacon Requests', () => {
 
     expect(await createBeaconService().publish(1)).toBe(false);
     expect(fetchSpy).toHaveBeenCalledOnce();
+  });
+
+  it('0141.7 the plugin posts the event JSON with a keepalive request', async () => {
+    const sendBeacon = vi.fn(() => {
+      throw new Error('beacon refused the content type');
+    });
+    vi.stubGlobal(NAVIGATOR_GLOBAL, { sendBeacon });
+    const fetchSpy = stubFetch();
+
+    expect(await createBeaconService().publish(1)).toBe(true);
+    expect(sendBeacon).toHaveBeenCalledOnce();
+    expectKeepaliveRequest(fetchSpy);
+  });
+
+  it('0141.8 the plugin posts the JSON once more without keepalive and the publish reports success', async () => {
+    vi.stubGlobal(NAVIGATOR_GLOBAL, undefined);
+    const fetchSpy = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError('keepalive quota exceeded'))
+      .mockResolvedValueOnce({ ok: true });
+    vi.stubGlobal(FETCH_GLOBAL, fetchSpy);
+
+    expect(await createBeaconService().publish(1)).toBe(true);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    const [keepaliveRequest, plainRequest] = fetchSpy.mock.calls.map((call) => call[1]);
+    expect(keepaliveRequest).toMatchObject(EXPECTED_REQUEST);
+    expect(plainRequest).not.toHaveProperty('keepalive');
+    expect(plainRequest.body).toBe(keepaliveRequest.body);
   });
 
   it('0141.5 Stratum reports the collector destination unavailable', async () => {
