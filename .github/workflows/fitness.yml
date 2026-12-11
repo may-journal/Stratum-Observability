@@ -1,0 +1,28 @@
+# This workflow runs the repository checks listed in .fitnessrc.json, each pinned to an exact release.
+# For more information see: https://github.com/may-journal/fitness-runner
+
+name: Fitness
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  fitness:
+    name: Fitness
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # The commit hash pins the action, and the version pins the runner it downloads, so update both together.
+      - name: Run fitness checks
+        uses: may-journal/fitness-runner@bc1308a6466911363ec626a73874c6ceed037859 # v1.85.1
+        with:
+          version: v1.85.1
+          with-checks: "true"

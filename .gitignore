@@ -1,8 +1,16 @@
+# Editor settings
 .idea
+# macOS folder metadata
 .DS_Store
+# Editor settings
 .vscode
+# Build cache
 .rollup.cache
+# Test coverage reports
 coverage
+# Installed dependencies
 node_modules
+# Build output
 dist
+# Scratch files
 temp

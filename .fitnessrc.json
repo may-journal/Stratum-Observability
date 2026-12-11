@@ -1,0 +1,23 @@
+{
+  "policy": "external",
+  "checks": [
+    "build-output-untracked",
+    "cspell",
+    "gitignore-why",
+    "markdown-links",
+    "prose-budget",
+    "text-readability",
+    "vitest-coverage-exclude",
+    "workflow-scripts"
+  ],
+  "checkVersions": {
+    "build-output-untracked": "v1.24.6",
+    "cspell": "v1.24.6",
+    "gitignore-why": "v1.25.7",
+    "markdown-links": "v1.21.6",
+    "prose-budget": "v1.27.7",
+    "text-readability": "v1.19.5",
+    "vitest-coverage-exclude": "v1.18.6",
+    "workflow-scripts": "v1.15.5"
+  }
+}

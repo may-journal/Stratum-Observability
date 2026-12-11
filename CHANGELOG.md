@@ -15,6 +15,7 @@
 3. Integrates BiomeJS and resolves open findings
 
 ### Removed
+
 1. Remove `prettier`, `eslint`, `lint-staged` and related devDependencies
 2. Convert ci scripts to ESM
 3. Remove `semver` and `shelljs` devDependencies

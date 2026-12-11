@@ -6,7 +6,7 @@ import { globSync, readdirSync, rmSync, statSync } from 'node:fs';
 const buildDir = 'temp';
 const compressedFiles = 'artifact-*.tar.gz';
 
-// Helpers
+// Helpers that measure, compress and print bundle sizes
 
 const getSize = (path) => {
   let size = 0;
@@ -46,7 +46,7 @@ const displaySize = (n) => {
 const getPlugins = () =>
   readdirSync(`${buildDir}/plugins`).filter((f) => statSync(`${buildDir}/plugins/${f}`).isDirectory());
 
-// Execute
+// Run the analysis when the script starts
 (function () {
   cleanup();
 

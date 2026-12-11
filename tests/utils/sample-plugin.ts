@@ -3,7 +3,7 @@ import { vi } from 'vitest';
 import { BaseEventModel, BasePlugin, BasePublisher } from '@';
 
 /**
- * Constants & types
+ * Constants and types for the sample plugins
  */
 
 export const PLUGIN_A_NAME = 'pluginA';
@@ -46,7 +46,7 @@ export interface BEvent extends CatalogEvent<SampleEventType.B> {
 }
 
 /**
- * Models
+ * Event models the sample plugins register
  */
 
 export class EmptyModel extends BaseEventModel {}
@@ -54,7 +54,7 @@ export class AModel extends BaseEventModel<AEvent> {}
 export class BModel extends BaseEventModel<BEvent> {}
 
 /**
- * Publishers
+ * Publishers the sample plugins register
  */
 
 export const samplePublisherSdk = vi.fn();
@@ -84,7 +84,7 @@ export class SamplePublisher extends BasePublisher {
 }
 
 /**
- * Plugin definitions
+ * Sample plugins and their factories
  */
 
 export class PluginA extends BasePlugin<PluginAContext, PluginAOptions> {

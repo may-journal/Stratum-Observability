@@ -184,7 +184,7 @@ describe('stratum service base functionality', () => {
     expect(first.validModels.abc).toBeDefined();
     expect(Object.keys(first.validModels)).toHaveLength(catalog1Length + 1);
 
-    // Update the metadata
+    // Register the same items under different metadata
     const different = stratum.addCatalog({
       items: SAMPLE_A_CATALOG_2,
       ...CATALOG_METADATA,

@@ -17,7 +17,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json-summary', 'lcov'],
       include: ['src/**'],
-      exclude: ['tests/**']
+      exclude: []
     }
   }
 });
