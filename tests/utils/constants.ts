@@ -1,26 +1,22 @@
-import type { AbTestSchema, CatalogMetadata } from '@types';
+import type { AbTestSchema, CatalogMetadata } from '../../src';
 
 export const STRATUM_LIBRARY_VERSION_PLACEHOLDER = '__stratumLibraryVersion__';
+export const BASE_EVENT_TYPE = 'base';
+export const DEBUG_LOG_PREFIX = '[Stratum]';
 
 export const PRODUCT_NAME = 'my-product-name';
 export const PRODUCT_VERSION = '1.0';
 export const SESSION_ID = 'd308a2b6-477c-48f5-8107-8977c2a86b01';
+export const UPDATED_CONTEXT_VALUE = '123';
+export const CATALOG_ID = 'catalog-id';
+export const MODEL_KEY = 'key';
+export const UNKNOWN_CATALOG_ID = 'unknown-catalog-id';
 
 export const AB_TEST_SCHEMA: AbTestSchema = {
   name: 'test-ab',
   variationIds: ['feature-toggle-1', 'feature-toggle-2'],
   testGroup: 'a',
   testWeight: '0.5'
-};
-
-export const PLACEHOLDERS: { [key: string]: string } = {
-  PLACEHOLDER_1: 'foo',
-  PLACEHOLDER_2: 'bar',
-  PLACEHOLDER_3: 'baz',
-  PLACEHOLDER_4: 'tac',
-  PLACEHOLDER_5: 'sod',
-  PLACEHOLDER_6: 'row',
-  PLACEHOLDER_7: 'lop'
 };
 
 export const CATALOG_METADATA: CatalogMetadata = {
@@ -40,4 +36,5 @@ export const GENERATED_DEFAULT_METADATA = {
   catalogVersion: ''
 };
 
-export const DEFAULT_CONFIG_KEY = `stratum_config_${PRODUCT_NAME}`;
+// biome-ignore lint/suspicious/noExplicitAny: tests read and write arbitrary globals
+export const globalWindow = globalThis as any;

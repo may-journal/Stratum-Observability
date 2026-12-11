@@ -20,7 +20,7 @@ A typical Stratum implementation consists of:
 
 ```ts
 import { StratumService } from '@capitalone/stratum-observability';
-import { NewRelicPluginFactory } from '@capitalone/stratum-observability/plugins/new-relic';
+import { NewRelicPluginFactory } from '@capitalone/stratum-plugin-new-relic';
 
 /**
  * Using enumerated keys afford the best chance of consistent references throughout your application.
@@ -41,7 +41,7 @@ export const stratumService = new StratumService({
    * 1+ plugins defining your standardized event schemas and how to
    * map these schemas when published to your data collectors
    *
-   * The NewRelicPlugin is available from the @capitalone/stratum-observability library
+   * The NewRelicPlugin is available from the @capitalone/stratum-plugin-new-relic package
    */
   plugins: [NewRelicPluginFactory()],
 
@@ -99,6 +99,18 @@ npm install @capitalone/stratum-observability
 yarn add @capitalone/stratum-observability
 ```
 
+## Plugins
+
+Each plugin is its own npm package with its own version. Install only the ones you use, next to the core package.
+
+| Package                                                                            | What it does                                       |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------- |
+| [`@capitalone/stratum-plugin-browser-console`](packages/browser-console/README.md) | Logs every event to the browser console            |
+| [`@capitalone/stratum-plugin-new-relic`](packages/new-relic/README.md)             | Sends events to New Relic as browser interactions  |
+| [`@capitalone/stratum-plugin-new-relic-plus`](packages/new-relic-plus/README.md)   | Adds New Relic event, API response and error types |
+
+Upgrading from version 2? Follow the [migration guide](docs/migrating-to-v3.md).
+
 ## Creating a custom plugin
 
 ### Creating a new plugin
@@ -113,15 +125,15 @@ Plugins are composed of 3 pieces of data:
 import { BasePlugin } from '@capitalone/stratum-observability';
 
 /**
- * For TypeScript support, BasePlugin accepts types for 
+ * For TypeScript support, BasePlugin accepts types for the plugin's context and options
  */
 export class SimplePlugin extends BasePlugin<never, never> {
-  name: 'mySimplePlugin',
-  eventTypes: {
+  name = 'mySimplePlugin';
+  eventTypes = {
     // Map catalog events with { eventType: 'simple' } to an instance of SimpleEventModel
     simple: SimpleEventModel
-  },
-  publishers: [ new SimplePublisher() ]
+  };
+  publishers = [new SimplePublisher()];
 }
 ```
 

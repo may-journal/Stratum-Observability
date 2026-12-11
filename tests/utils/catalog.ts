@@ -1,21 +1,24 @@
-import { type NewRelicEvents, NewRelicEventType } from '@plugins/new-relic-plus';
-import type { StratumCatalog } from '@types';
+import type { CatalogEvent, StratumCatalog } from '../../src';
+import { BASE_EVENT_TYPE } from './constants';
 import { type AEvent, type BEvent, SampleEventType } from './sample-plugin';
 
+export const ADDED_KEY = 'abc';
+
+const FIRST_A_ITEM = {
+  eventType: SampleEventType.A,
+  prop1: 'prop1',
+  prop2: 'prop2',
+  description: 'event 1',
+  id: 1
+} satisfies Partial<AEvent>;
+
 export const SAMPLE_A_CATALOG = {
-  1: {
-    eventType: SampleEventType.A,
-    name: '{{PLACEHOLDER_2}}',
-    prop1: 'prop1',
-    prop2: 'prop2',
-    description: 'event 1',
-    id: 1
-  },
+  1: { ...FIRST_A_ITEM, name: '{{PLACEHOLDER_2}}' },
   2: {
     eventType: SampleEventType.A,
     name: 'name2',
-    prop1: 'abc',
-    prop2: '123',
+    prop1: 'def',
+    prop2: '456',
     description: 'event 2',
     id: 2
   },
@@ -38,12 +41,12 @@ export const SAMPLE_A_CATALOG = {
 } satisfies StratumCatalog<AEvent>;
 
 export const SAMPLE_A_CATALOG_2 = {
-  abc: {
+  [ADDED_KEY]: {
     eventType: SampleEventType.A,
-    name: 'abc',
+    name: ADDED_KEY,
     prop1: '1prop',
     prop2: '2prop',
-    description: 'event 3',
+    description: 'event 5',
     id: 1000
   }
 } satisfies StratumCatalog<AEvent>;
@@ -53,7 +56,7 @@ export const SAMPLE_B_CATALOG = {
     eventType: SampleEventType.B,
     prop3: true,
     prop4: 1,
-    description: 'event 1',
+    description: FIRST_A_ITEM.description,
     id: 1
   },
   2: {
@@ -61,112 +64,35 @@ export const SAMPLE_B_CATALOG = {
     prop3: false,
     prop4: 0,
     prop5: 'prop5',
-    description: 'event 2',
+    description: 'event 2b',
     id: 1
   }
 } satisfies StratumCatalog<BEvent>;
 
-export const INVALID_SAMPLE_CATALOG = {
+export const INVALID_SAMPLE_CATALOG: StratumCatalog<CatalogEvent> = {
+  // @ts-expect-error testing runtime handling with invalid types
   0: {},
   1: {
     eventType: SampleEventType.A,
-    prop1: 'prop1'
+    // @ts-expect-error testing runtime handling with invalid types
+    prop1: FIRST_A_ITEM.prop1
   },
+  // @ts-expect-error testing runtime handling with invalid types
   3: {
     eventType: SampleEventType.B
   },
-  correct: {
-    eventType: SampleEventType.A,
-    prop1: 'prop1',
-    prop2: 'prop2',
-    description: 'event 1',
-    id: 1
-  },
-  duplicate: {
-    eventType: SampleEventType.A,
-    prop1: 'prop1',
-    prop2: 'prop2',
-    description: 'event 1',
-    id: 1
-  }
+  correct: FIRST_A_ITEM,
+  duplicate: FIRST_A_ITEM
 };
-
-export const NR_CATALOG = {
-  nrEventValid: {
-    eventType: NewRelicEventType.EVENT,
-    message: 'abc',
-    name: 'nrevent',
-    description: 'description',
-    id: 100
-  },
-  nrEventInvalid: {
-    eventType: NewRelicEventType.EVENT,
-    name: '',
-    description: 'description',
-    id: 101
-  },
-  nrApiValid: {
-    eventType: NewRelicEventType.API_RESPONSE,
-    message: 'abc',
-    featureName: 'featureName',
-    name: 'nrapiresponse',
-    requestHeaders: 'requestHeaders',
-    requestUri: 'requestUri',
-    statusCode: 'statusCode',
-    statusText: 'statusText',
-    description: 'description',
-    id: 102
-  },
-  // @ts-expect-error testing runtime handling with invalid types
-  nrApiInvalid: {
-    eventType: NewRelicEventType.API_RESPONSE,
-    name: 'nrapiresponse',
-    requestHeaders: '',
-    statusText: '',
-    description: 'description',
-    id: 103
-  },
-  nrErrorValid: {
-    errorCode: 'myerrorcode',
-    errorText: 'errortext',
-    eventType: NewRelicEventType.ERROR,
-    featureName: 'featureName',
-    isVisual: false,
-    message: 'errormessage',
-    name: 'nrerror',
-    reason: 'myreason',
-    description: 'description',
-    id: 104
-  },
-  // @ts-expect-error testing runtime handling with invalid types
-  nrErrorInvalid: {
-    eventType: NewRelicEventType.ERROR,
-    name: 'nrerror',
-    description: 'description',
-    id: 104 // Intentional repeat of already-in-use id
-  },
-  nrApiPlaceholders: {
-    eventType: NewRelicEventType.API_RESPONSE,
-    message: '{{PLACEHOLDER_1}}',
-    featureName: '{{PLACEHOLDER_2}}',
-    name: '{{PLACEHOLDER_3}}',
-    requestHeaders: '{{PLACEHOLDER_4}}',
-    requestUri: '{{PLACEHOLDER_5}}',
-    statusCode: '{{PLACEHOLDER_6}}',
-    statusText: '{{PLACEHOLDER_7}}',
-    description: 'description',
-    id: 105
-  }
-} satisfies StratumCatalog<NewRelicEvents>;
 
 export const BASE_CATALOG = {
   1: {
-    eventType: 'base',
+    eventType: BASE_EVENT_TYPE,
     description: 'base event 1',
     id: 1
   },
   2: {
-    eventType: 'base',
+    eventType: BASE_EVENT_TYPE,
     description: 'base event 2'
   }
 } satisfies StratumCatalog;

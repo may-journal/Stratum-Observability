@@ -1,6 +1,6 @@
 {
   "name": "@capitalone/stratum-observability",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "Library for defining and publishing observability events through plugin-based architecture",
   "license": "Apache-2.0",
   "repository": {
@@ -12,33 +12,23 @@
   "files": [
     "dist"
   ],
+  "workspaces": [
+    ".",
+    "packages/*"
+  ],
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
       "import": "./dist/esm/index.js",
       "default": "./dist/cjs/index.js"
-    },
-    "./plugins/new-relic": {
-      "types": "./dist/types/plugins/new-relic/index.d.ts",
-      "import": "./dist/esm/plugins/new-relic/index.js",
-      "default": "./dist/cjs/plugins/new-relic/index.js"
-    },
-    "./plugins/new-relic-plus": {
-      "types": "./dist/types/plugins/new-relic-plus/index.d.ts",
-      "import": "./dist/esm/plugins/new-relic-plus/index.js",
-      "default": "./dist/cjs/plugins/new-relic-plus/index.js"
-    },
-    "./plugins/browser-console": {
-      "types": "./dist/types/plugins/browser-console/index.d.ts",
-      "import": "./dist/esm/plugins/browser-console/index.js",
-      "default": "./dist/cjs/plugins/browser-console/index.js"
     }
   },
   "scripts": {
-    "build": "npm run build:lib",
+    "build": "npm run build:clean && npm run build:lib",
     "build:analyze": "node scripts/analyze.mjs",
+    "build:clean": "node scripts/clean.mjs",
     "build:lib": "rollup -c && npm run build:types",
-    "build:types": "tsc -p . --noEmit false --emitDeclarationOnly && node scripts/stamp-types.mjs",
+    "build:types": "node scripts/build-types.mjs",
     "build:watch": "npm run build && (trap 'kill 0' EXIT; tsc -p . --noEmit false --emitDeclarationOnly --watch & rollup -c --watch)",
     "ci:pipeline": "npm ci --ignore-scripts",
     "lint": "biome check --fix --no-errors-on-unmatched --error-on-warnings",
@@ -69,15 +59,6 @@
     "*": {
       ".": [
         "./dist/types/index.d.ts"
-      ],
-      "plugins/new-relic": [
-        "./dist/types/plugins/new-relic/index.d.ts"
-      ],
-      "plugins/new-relic-plus": [
-        "./dist/types/plugins/new-relic-plus/index.d.ts"
-      ],
-      "plugins/browser-console": [
-        "./dist/types/plugins/browser-console/index.d.ts"
       ]
     }
   }

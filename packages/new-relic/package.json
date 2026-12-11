@@ -1,0 +1,34 @@
+{
+  "name": "@capitalone/stratum-plugin-new-relic",
+  "version": "1.0.0",
+  "description": "Stratum plugin that sends published events to New Relic as browser interactions",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/capitalone/Stratum-Observability.git",
+    "directory": "packages/new-relic"
+  },
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "default": "./dist/cjs/index.js"
+    }
+  },
+  "scripts": {
+    "prepublishOnly": "npm run build --prefix ../.."
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "types": "dist/types/index.d.ts",
+  "peerDependencies": {
+    "@capitalone/stratum-observability": "^3.0.0"
+  }
+}

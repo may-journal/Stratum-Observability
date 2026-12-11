@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.0.0
+
+### Changed
+
+1. **Breaking:** The built-in plugins are separate npm packages, each with its own version
+   - `@capitalone/stratum-plugin-browser-console`
+   - `@capitalone/stratum-plugin-new-relic`
+   - `@capitalone/stratum-plugin-new-relic-plus`
+
+### Removed
+
+1. **Breaking:** The `@capitalone/stratum-observability/plugins/*` import paths. See the [migration guide](docs/migrating-to-v3.md)
+
 ## v2.0.0
 
 ### Added

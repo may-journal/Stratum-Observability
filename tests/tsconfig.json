@@ -4,12 +4,11 @@
     "declaration": false,
     "declarationDir": null,
     "paths": {
-      "@": ["../src"],
-      "@plugins/*": ["../src/plugins/*"],
-      "@types": ["../src/types"]
+      "@capitalone/stratum-observability": ["../src"],
+      "@capitalone/stratum-plugin-*": ["../packages/*/src"]
     },
     "rootDir": "..",
     "types": ["node"]
   },
-  "include": ["."]
+  "include": [".", "../packages/*/src", "../packages/*/tests"]
 }

@@ -1,19 +1,4 @@
 {
   "version": "0.2",
-  "words": [
-    "capitalone",
-    "errortext",
-    "fitnessrc",
-    "myerrorcode",
-    "myreason",
-    "nrapiresponse",
-    "nrerror",
-    "nrevent",
-    "ospo",
-    "stratumdb",
-    "teststring",
-    "unknowncatalogid",
-    "unknownkey",
-    "unstub"
-  ]
+  "words": ["capitalone", "fitnessrc", "ospo", "stratumdb", "unstub"]
 }

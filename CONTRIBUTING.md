@@ -52,7 +52,7 @@ nvm use && npm ci
 
 ### 3. Build
 
-This command will build out the compiled code within the repository's `dist/` folder.
+The repository is an npm workspace. The core package sits at the root, and each plugin is its own package under `packages/`. This command builds each package into its own `dist/` folder.
 
 ```
 npm run build
@@ -73,7 +73,7 @@ Since Stratum is a build-time integration, bundle size is definitely one of our 
 ```
 npm run build:analyze
 ```
-to get an estimate of the gzipped size of the library.
+to get an estimate of the gzipped size of the core package and each plugin.
 
 #### Watching for changes
 
@@ -103,7 +103,7 @@ npm run typecheck
 
 ### 5. Unit tests
 
-Unit tests are run via Jest.
+Unit tests are run via Vitest. Each file in [docs/requirements](docs/requirements) states a behavior as numbered acceptances, and one test named after its number proves each acceptance. Core tests sit in `tests/`, and each plugin's tests sit in its package.
 
 #### test
 
@@ -115,7 +115,7 @@ npm run test
 
 #### test:coverage
 
-Run full unit test suite and calculate code coverage reports.
+Run full unit test suite and calculate code coverage reports. The run fails below 100% coverage.
 
 ```
 npm run test:coverage
