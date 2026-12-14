@@ -17,7 +17,7 @@ import { normalizeToArray } from './utils/general';
 import { Injector } from './utils/injector';
 
 /**
- * StratumService is the main entry point for the functionality within this package.
+ * StratumService is the package's entry point, publishing catalog events through plugins that define, validate and send each event type.
  * It is designed for singleton scope, so applications should share one instance across their codebase, while separate instances stay independent for testing.
  */
 export class StratumService {
