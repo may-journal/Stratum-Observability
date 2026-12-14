@@ -57,7 +57,7 @@ Numbers on nodes and letters on arrows match the callout table.
 | 5   | The New Relic browser agent the host page loads; its SPA interaction API receives events.             | First bundled destination, used by two plugins.              |
 | 6   | The page's `console`, written by the browser console plugin and by debug logging.                     | Zero-setup destination for local work.                       |
 | 7   | Snapshot listeners and global plugins on `globalThis`; session ID and debug flag in `sessionStorage`. | Lets other scripts on the page observe and extend Stratum.   |
-| 8   | Hosts the package with one entry point for the core and one per bundled plugin.                       | Plugins load only when the app imports them.                 |
+| 8   | Hosts the core package and one package per bundled plugin.                                            | Apps install only the plugins they use.                      |
 | A   | Builds the app, defining catalogs and choosing plugins.                                               | All setup lives in app code.                                 |
 | B   | Constructs the service, registers catalogs, and publishes events by catalog key.                      | Typed keys catch a missing event at compile time.            |
 | C   | Ships a plugin package that the app passes to the service.                                            | Custom plugins need no change to the core.                   |

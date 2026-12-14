@@ -1,3 +1,4 @@
+import { NewRelicPluginFactory } from '@capitalone/stratum-plugin-new-relic';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   type BaseEventModel,
@@ -7,7 +8,6 @@ import {
   type StratumService,
   safeStringify
 } from '../src';
-import { NewRelicPluginFactory } from '../src/plugins/new-relic';
 import type { EventOptions, StratumSnapshot } from '../src/types';
 import { BASE_CATALOG, SAMPLE_A_CATALOG } from './utils/catalog';
 import {

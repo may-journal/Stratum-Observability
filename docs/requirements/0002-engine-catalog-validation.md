@@ -31,7 +31,7 @@ malformed catalog items registered
          2. THEN the catalog is invalid
 4. Invalid IDs are held back
    1. GIVEN App developer has an item whose ID is negative
-   2. GIVEN empty or not a number or text
+   2. GIVEN or one that is empty or neither a number nor text
       1. WHEN I register its catalog
          1. THEN the item is held back as having an invalid ID
 5. Unexpected formats are held back

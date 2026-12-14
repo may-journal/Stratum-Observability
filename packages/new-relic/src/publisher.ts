@@ -1,6 +1,5 @@
-import { type BaseEventModel, BasePublisher } from '../../base';
-import type { StratumSnapshot } from '../../types';
-import { isDefined } from '../../utils/general';
+import type { StratumSnapshot } from '@capitalone/stratum-observability';
+import { type BaseEventModel, BasePublisher, isDefined } from '@capitalone/stratum-observability';
 import { NEW_RELIC_PLUGIN_NAME } from './constants';
 
 // biome-ignore lint/suspicious/noExplicitAny: legacy support

@@ -1,6 +1,6 @@
+import { BrowserConsolePlugin } from '@capitalone/stratum-plugin-browser-console';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { BASE_EVENT_TYPE, BaseEventModel, DEBUG_LOG_PREFIX } from '../src';
-import { BrowserConsolePlugin } from '../src/plugins/browser-console';
 import type { StratumCatalog } from '../src/types';
 import { BASE_CATALOG, INVALID_SAMPLE_CATALOG, SAMPLE_A_CATALOG } from './utils/catalog';
 import { CATALOG_ID, DEFAULT_CATALOG_ID, MODEL_KEY } from './utils/constants';

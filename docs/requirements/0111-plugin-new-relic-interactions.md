@@ -2,7 +2,7 @@
 
 ## Why
 
-With the New Relic plugin, each event lands in New Relic as one interaction I can query by Stratum's attributes.
+With the New Relic plugin package installed, each event lands in New Relic as one interaction I can query by Stratum's attributes.
 
 ## Measurement
 
@@ -15,7 +15,7 @@ events published with the New Relic plugin on a page running the agent
 ## Requirements
 
 1. Events save as interactions
-   1. GIVEN App developer has the New Relic plugin
+   1. GIVEN App developer has installed the New Relic plugin package
    2. GIVEN a running A/B test
    3. GIVEN the agent on the page
       1. WHEN I publish a key with a name replacement

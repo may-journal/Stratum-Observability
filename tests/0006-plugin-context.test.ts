@@ -1,6 +1,6 @@
+import { NewRelicPlusPluginFactory } from '@capitalone/stratum-plugin-new-relic-plus';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { BasePlugin } from '../src';
-import { NewRelicPlusPluginFactory } from '../src/plugins/new-relic-plus';
 import type { PluginContext } from '../src/types';
 import { SAMPLE_A_CATALOG } from './utils/catalog';
 import { CUSTOM_VAR, UPDATED_CONTEXT_VALUE } from './utils/constants';

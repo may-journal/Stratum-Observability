@@ -1,15 +1,22 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import type { StratumService } from '../src';
-import { NewRelicPluginFactory } from '../src/plugins/new-relic';
+import type { StratumService } from '@capitalone/stratum-observability';
+import { NewRelicPluginFactory } from '@capitalone/stratum-plugin-new-relic';
 import {
   NewRelicApiResponseEventModel,
   NewRelicErrorEventModel,
   NewRelicEventModel,
   NewRelicPlusPluginFactory
-} from '../src/plugins/new-relic-plus';
-import { NR_API_KEY, NR_API_NAME, NR_CATALOG, NR_ERROR_NAME, NR_EVENT_NAME, SAMPLE_A_CATALOG } from './utils/catalog';
-import { AB_TEST_SCHEMA, CUSTOM_VAR, PLACEHOLDERS } from './utils/constants';
-import { NR_MOCK, SAMPLE_EVENT_OPTIONS } from './utils/fixtures';
+} from '@capitalone/stratum-plugin-new-relic-plus';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  NR_API_KEY,
+  NR_API_NAME,
+  NR_CATALOG,
+  NR_ERROR_NAME,
+  NR_EVENT_NAME,
+  SAMPLE_A_CATALOG
+} from '../../../tests/utils/catalog';
+import { AB_TEST_SCHEMA, CUSTOM_VAR, PLACEHOLDERS } from '../../../tests/utils/constants';
+import { NR_MOCK, SAMPLE_EVENT_OPTIONS } from '../../../tests/utils/fixtures';
 import {
   createService,
   expectNewRelicEvent,
@@ -19,8 +26,8 @@ import {
   resetStratum,
   spyOnNewRelic,
   spyOnPublish
-} from './utils/helpers';
-import { PluginAFactory } from './utils/sample-plugin';
+} from '../../../tests/utils/helpers';
+import { PluginAFactory } from '../../../tests/utils/sample-plugin';
 
 const NR_EVENT_KEY = 'nrEventValid';
 const CUSTOM_VAR_2 = 'myCustomVar2';

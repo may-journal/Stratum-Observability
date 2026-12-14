@@ -2,7 +2,7 @@
 
 ## Why
 
-New Relic Plus adds checked event, API response and error types, and sends my own context with every event.
+The New Relic Plus plugin package adds checked event, API response and error types, and sends my own context with every event.
 
 ## Measurement
 
@@ -20,7 +20,7 @@ New Relic Plus events published
       1. WHEN I register their catalog
          1. THEN each item is held back with one error per missing field
 2. Item types save their own fields
-   1. GIVEN App developer has New Relic Plus
+   1. GIVEN App developer has installed the New Relic Plus plugin package
    2. GIVEN an event
    3. GIVEN API response or error item
       1. WHEN I publish its key

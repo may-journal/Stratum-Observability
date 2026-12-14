@@ -26,7 +26,7 @@ publish calls
 2. Removed in 2026.11.26.1135: never held
 3. Failed publishes resolve false
    1. GIVEN App developer names a missing catalog or key
-   2. GIVEN or a destination is missing
+   2. GIVEN or a destination is unavailable
       1. WHEN I publish
          1. THEN the call resolves false
          2. THEN it logs why in debug mode

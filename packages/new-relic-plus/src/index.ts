@@ -1,7 +1,6 @@
-import { BasePlugin } from '../../base';
-import type { PluginContext, PluginFactory } from '../../types';
-import { NEW_RELIC_PLUGIN_NAME } from '../new-relic/constants';
-import { NewRelicPublisher } from '../new-relic/publisher';
+import type { PluginContext, PluginFactory } from '@capitalone/stratum-observability';
+import { BasePlugin } from '@capitalone/stratum-observability';
+import { NEW_RELIC_PLUGIN_NAME, NewRelicPublisher } from '@capitalone/stratum-plugin-new-relic';
 import { NewRelicEventType } from './constants';
 import { NewRelicApiResponseEventModel, NewRelicErrorEventModel, NewRelicEventModel } from './model';
 import type { NewRelicPluginOptions } from './types';

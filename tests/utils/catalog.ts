@@ -1,4 +1,4 @@
-import { type NewRelicEvents, NewRelicEventType } from '@plugins/new-relic-plus';
+import { type NewRelicEvents, NewRelicEventType } from '@capitalone/stratum-plugin-new-relic-plus';
 import type { CatalogEvent, StratumCatalog } from '@types';
 import { BASE_EVENT_TYPE } from '@';
 import { type AEvent, type BEvent, SampleEventType } from './sample-plugin';

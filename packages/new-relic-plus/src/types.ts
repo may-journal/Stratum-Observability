@@ -1,4 +1,4 @@
-import type { CatalogEvent, PluginContext, PluginOptions } from '../../types';
+import type { CatalogEvent, PluginContext, PluginOptions } from '@capitalone/stratum-observability';
 import type { NewRelicEventType } from './constants';
 
 /**
