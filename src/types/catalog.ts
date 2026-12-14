@@ -39,8 +39,8 @@ export interface CatalogEvent<EventType extends string = string> {
 }
 
 /**
- * Collection of CatalogEvents keyed by a CatalogKey.
- * Define the catalog item type via the generic T for type hinting, and constrain the allowed keys via K for type-safe publishing.
+ * Collection of CatalogEvents keyed by a CatalogKey, with T typing its items for hinting and K constraining its keys for type-safe publishing.
+ * Declare one with `satisfies StratumCatalog<T>`, not a `: StratumCatalog<T>` annotation, to keep the literal keys `RegisteredStratumCatalog.publish` checks; `StratumService.publish` takes any key.
  */
 export type StratumCatalog<
   T extends CatalogEvent = CatalogEvent<typeof BASE_EVENT_TYPE>,
