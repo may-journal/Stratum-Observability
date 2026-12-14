@@ -1,6 +1,6 @@
+import { BrowserConsolePlugin, BrowserConsolePublisher } from '@capitalone/stratum-plugin-browser-console';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { addGlobalPlugin, GLOBAL_LISTENER_KEY, removeGlobalPlugin } from '../src';
-import { BrowserConsolePlugin, BrowserConsolePublisher } from '../src/plugins/browser-console';
 import { globalWindow } from './utils/constants';
 import { createSamplePlugins, createSampleService, mockCrypto, resetStratum, setGlobalPlugins } from './utils/helpers';
 import { PLUGIN_A_NAME, PluginA, SamplePublisher } from './utils/sample-plugin';

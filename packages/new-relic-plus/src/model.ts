@@ -1,5 +1,5 @@
-import { BaseEventModel } from '../../base';
-import type { EventOptions } from '../../types';
+import type { EventOptions } from '@capitalone/stratum-observability';
+import { BaseEventModel } from '@capitalone/stratum-observability';
 import type { NewRelicApiResponseEvent, NewRelicErrorEvent, NewRelicEvent } from './types';
 
 /**

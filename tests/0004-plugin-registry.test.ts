@@ -1,7 +1,7 @@
+import { NEW_RELIC_PLUGIN_NAME, NewRelicPluginFactory, NewRelicPublisher } from '@capitalone/stratum-plugin-new-relic';
+import { NewRelicPlusPluginFactory } from '@capitalone/stratum-plugin-new-relic-plus';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { BASE_EVENT_TYPE, BaseEventModel, BasePlugin, type Injector, type StratumService } from '../src';
-import { NEW_RELIC_PLUGIN_NAME, NewRelicPluginFactory, NewRelicPublisher } from '../src/plugins/new-relic';
-import { NewRelicPlusPluginFactory } from '../src/plugins/new-relic-plus';
 import type { PluginHooks } from '../src/types';
 import { NR_CATALOG, SAMPLE_A_CATALOG } from './utils/catalog';
 import {

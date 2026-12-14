@@ -15,7 +15,7 @@ context keys set
 ## Requirements
 
 1. Declared context keys update
-   1. GIVEN Plugin author has a plugin with a default context
+   1. GIVEN Plugin author has a plugin package with a default context
       1. WHEN I set a context key the plugin declares
          1. THEN the plugin reports the new value
 2. Undeclared context keys are refused

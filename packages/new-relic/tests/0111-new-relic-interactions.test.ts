@@ -1,10 +1,10 @@
+import type { StratumService } from '@capitalone/stratum-observability';
+import { NEW_RELIC_PLUGIN_NAME, NewRelicPluginFactory, NewRelicPublisher } from '@capitalone/stratum-plugin-new-relic';
+import { NewRelicPlusPluginFactory } from '@capitalone/stratum-plugin-new-relic-plus';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { StratumService } from '../src';
-import { NEW_RELIC_PLUGIN_NAME, NewRelicPluginFactory, NewRelicPublisher } from '../src/plugins/new-relic';
-import { NewRelicPlusPluginFactory } from '../src/plugins/new-relic-plus';
-import { NR_API_KEY, NR_CATALOG, SAMPLE_A_CATALOG } from './utils/catalog';
-import { AB_TEST_SCHEMA, CATALOG_METADATA, METADATA_CATALOG_ID } from './utils/constants';
-import { NR_MOCK, PLUGIN_A_CONTEXT } from './utils/fixtures';
+import { NR_API_KEY, NR_CATALOG, SAMPLE_A_CATALOG } from '../../../tests/utils/catalog';
+import { AB_TEST_SCHEMA, CATALOG_METADATA, METADATA_CATALOG_ID } from '../../../tests/utils/constants';
+import { NR_MOCK, PLUGIN_A_CONTEXT } from '../../../tests/utils/fixtures';
 import {
   createService,
   expectNewRelicEvent,
@@ -14,8 +14,8 @@ import {
   newRelicAttributes,
   resetStratum,
   spyOnNewRelic
-} from './utils/helpers';
-import { PLUGIN_A_NAME, type PluginA, PluginAFactory } from './utils/sample-plugin';
+} from '../../../tests/utils/helpers';
+import { PLUGIN_A_NAME, type PluginA, PluginAFactory } from '../../../tests/utils/sample-plugin';
 
 describe('0111 New Relic Interactions', () => {
   let stratum: StratumService;

@@ -2,7 +2,7 @@
 
 ## Why
 
-I install one package and construct one service for my app. It knows my product and the browser session before I publish anything.
+I install the core package, add only the plugin packages I use, and construct one service for my app. It knows my product and the browser session before I publish anything.
 
 ## Measurement
 
@@ -14,10 +14,10 @@ apps that construct a service
 
 ## Requirements
 
-1. Core and plugin entry points load apart
-   1. GIVEN App developer has installed the package
-      1. WHEN I import the core with one plugin entry point
-         1. THEN both load without the other plugins
+1. Core and each plugin install apart
+   1. GIVEN App developer has packed every Stratum package
+      1. WHEN I import each one from a new project
+         1. THEN each loads without the other plugins
 2. Service reports product and library
    1. GIVEN App developer has a product name
    2. GIVEN a product version

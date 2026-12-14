@@ -19,8 +19,8 @@ services constructed on a page with global plugins
       1. WHEN I construct the service with its own plugins
          1. THEN the global plugin's publisher is registered after them
 2. Global plugins append
-   1. GIVEN App developer has a page with no
-   2. GIVEN empty or filled global plugin list
+   1. GIVEN App developer has a page with no global plugin list
+   2. GIVEN or an empty or filled one
       1. WHEN a script adds a global plugin
          1. THEN the plugin is added to the end of the list
 3. Removal matches by name

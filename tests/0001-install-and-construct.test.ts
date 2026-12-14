@@ -1,15 +1,68 @@
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rollup } from 'rollup';
 import { loadConfigFile } from 'rollup/loadConfigFile';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as core from '../src';
 import { generateDefaultSessionId, STORED_SESSION_ID_KEY, uuid } from '../src';
-import * as newRelic from '../src/plugins/new-relic';
 import { globalWindow, PRODUCT_NAME, PRODUCT_VERSION, STRATUM_LIBRARY_VERSION_PLACEHOLDER } from './utils/constants';
 import { createSampleService, createService, getPublishers, isUuid, mockCrypto, resetStratum } from './utils/helpers';
 
-const PLUGIN_ENTRY_POINTS = ['./plugins/browser-console', './plugins/new-relic', './plugins/new-relic-plus'];
+const NPM = 'npm';
+const MANIFEST = 'package.json';
+const CORE_PACKAGE = '@capitalone/stratum-observability';
+const PLUGIN_PREFIX = '@capitalone/stratum-plugin-';
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+// Each package an app installs, one export it must provide, and the exports of other plugins it must leave out.
+const INSTALLED_PACKAGES = [
+  { name: CORE_PACKAGE, provides: 'StratumService', leavesOut: /NewRelic|BrowserConsole/ },
+  {
+    name: '@capitalone/stratum-plugin-browser-console',
+    provides: 'BrowserConsolePluginFactory',
+    leavesOut: /NewRelic/
+  },
+  { name: '@capitalone/stratum-plugin-new-relic', provides: 'NewRelicPluginFactory', leavesOut: /Plus|BrowserConsole/ },
+  {
+    name: '@capitalone/stratum-plugin-new-relic-plus',
+    provides: 'NewRelicPlusPluginFactory',
+    leavesOut: /^NewRelicPluginFactory$|BrowserConsole/
+  }
+];
+
+/**
+ * Installs one packed package into a new project with the core package and the Stratum packages it declares.
+ * It returns the names the package exports when imported there.
+ */
+const exportsInNewProject = (name: string, tarballOf: Map<string, string>): string[] => {
+  const project = mkdtempSync(join(tmpdir(), 'stratum-app-'));
+  try {
+    const tarballs = new Set([tarballOf.get(CORE_PACKAGE), tarballOf.get(name)]);
+    const pending = [name];
+    for (let current = pending.pop(); current; current = pending.pop()) {
+      const manifest = join(
+        REPO_ROOT,
+        current === CORE_PACKAGE ? '' : `packages/${current.replace(PLUGIN_PREFIX, '')}`
+      );
+      const { dependencies = {} } = JSON.parse(readFileSync(join(manifest, MANIFEST), 'utf8'));
+      for (const dependency of Object.keys(dependencies).filter((dep) => tarballOf.has(dep))) {
+        tarballs.add(tarballOf.get(dependency));
+        pending.push(dependency);
+      }
+    }
+    writeFileSync(join(project, MANIFEST), JSON.stringify({ name: 'app', private: true, type: 'module' }));
+    const installArgs = ['--offline', '--no-audit', '--no-fund', '--ignore-scripts'];
+    execFileSync(NPM, ['install', ...installArgs, ...(tarballs as Set<string>)], { cwd: project, stdio: 'ignore' });
+    const script = `console.log(JSON.stringify(Object.keys(await import('${name}'))))`;
+    return JSON.parse(
+      execFileSync('node', ['--input-type=module', '--eval', script], { cwd: project, encoding: 'utf8' })
+    );
+  } finally {
+    rmSync(project, { recursive: true, force: true });
+  }
+};
 
 describe('0001 Install and Construct', () => {
   beforeEach(() => {
@@ -20,14 +73,30 @@ describe('0001 Install and Construct', () => {
     resetStratum();
   });
 
-  it('0001.1 both load without the other plugins', () => {
-    const { exports } = JSON.parse(readFileSync('package.json', 'utf8'));
+  it('0001.1 each loads without the other plugins', { timeout: 300_000 }, () => {
+    const packDir = mkdtempSync(join(tmpdir(), 'stratum-packed-'));
+    try {
+      execFileSync(NPM, ['run', 'build'], { cwd: REPO_ROOT, stdio: 'ignore' });
+      const packArgs = ['--json', '--ignore-scripts', '--workspaces', '--include-workspace-root'];
+      const packed = JSON.parse(
+        execFileSync(NPM, ['pack', ...packArgs, '--pack-destination', packDir], { cwd: REPO_ROOT, encoding: 'utf8' })
+      ) as { name: string; filename: string }[];
+      const tarballOf = new Map(packed.map(({ name, filename }) => [name, join(packDir, filename)]));
 
-    expect(Object.keys(exports).sort()).toStrictEqual(['.', ...PLUGIN_ENTRY_POINTS]);
-    expect(core.StratumService).toBeDefined();
-    expect(Object.keys(core).filter((name) => /NewRelic|BrowserConsole/.test(name))).toStrictEqual([]);
-    expect(newRelic.NewRelicPluginFactory).toBeDefined();
-    expect(Object.keys(newRelic).filter((name) => /Plus|BrowserConsole/.test(name))).toStrictEqual([]);
+      // Each package goes into its own new project with only the core package and the packages it declares.
+      for (const { name, provides, leavesOut } of INSTALLED_PACKAGES) {
+        const exported = exportsInNewProject(name, tarballOf);
+        expect.soft(exported, name).toContain(provides);
+        expect
+          .soft(
+            exported.filter((key) => leavesOut.test(key)),
+            name
+          )
+          .toStrictEqual([]);
+      }
+    } finally {
+      rmSync(packDir, { recursive: true, force: true });
+    }
   });
 
   it('0001.2 the service reports the product name, the product version and the library version', () => {
@@ -87,7 +156,7 @@ describe('0001 Install and Construct', () => {
     const { output } = await bundle.generate({ format: 'es' });
     await bundle.close();
     const [, version] = output[0].code.match(/version = ["'](.+?)["']/) ?? [];
-    const { version: packageVersion } = JSON.parse(readFileSync(fromRoot('package.json'), 'utf8'));
+    const { version: packageVersion } = JSON.parse(readFileSync(fromRoot(MANIFEST), 'utf8'));
     expect(version).toBe(packageVersion.split('+')[0]);
     expect(version).not.toContain('+');
   });

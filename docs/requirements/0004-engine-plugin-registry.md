@@ -21,7 +21,7 @@ plugins registered
          1. THEN the plugin's event types validate items
          2. THEN its publisher gets events
 2. Duplicate names keep the first
-   1. GIVEN App developer has two plugins with the same name
+   1. GIVEN App developer has two plugin packages whose plugins share a name
       1. WHEN I pass both to the service
          1. THEN only the first plugin is registered
          2. THEN only the first plugin's publisher is registered

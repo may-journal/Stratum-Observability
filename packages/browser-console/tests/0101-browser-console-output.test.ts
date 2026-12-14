@@ -1,9 +1,9 @@
+import type { StratumService } from '@capitalone/stratum-observability';
+import { type BrowserConsolePlugin, BrowserConsolePluginFactory } from '@capitalone/stratum-plugin-browser-console';
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import type { StratumService } from '../src';
-import { type BrowserConsolePlugin, BrowserConsolePluginFactory } from '../src/plugins/browser-console';
-import { BASE_CATALOG } from './utils/catalog';
-import { CATALOG_METADATA } from './utils/constants';
-import { createService, resetStratum, spyOnPublish } from './utils/helpers';
+import { BASE_CATALOG } from '../../../tests/utils/catalog';
+import { CATALOG_METADATA } from '../../../tests/utils/constants';
+import { createService, resetStratum, spyOnPublish } from '../../../tests/utils/helpers';
 
 describe('0101 Browser Console Output', () => {
   let stratum: StratumService;

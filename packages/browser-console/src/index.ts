@@ -1,5 +1,5 @@
-import { BasePlugin } from '../../base';
-import type { PluginFactory } from '../../types';
+import type { PluginFactory } from '@capitalone/stratum-observability';
+import { BasePlugin } from '@capitalone/stratum-observability';
 import { BrowserConsolePublisher } from './publisher';
 
 /**

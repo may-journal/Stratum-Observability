@@ -1,5 +1,5 @@
-import { type BaseEventModel, BasePublisher } from '../../base';
-import type { StratumSnapshot } from '../../types';
+import type { StratumSnapshot } from '@capitalone/stratum-observability';
+import { type BaseEventModel, BasePublisher } from '@capitalone/stratum-observability';
 
 /**
  * BrowserConsolePublisher logs stringified event data to the browser console.
