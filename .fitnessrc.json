@@ -1,8 +1,5 @@
 {
   "policy": "external",
-  "checkVersions": {
-    "*": "v1"
-  },
   "markdownAllowlist": {
     "allow": ["CONTRIBUTING.md"]
   }
