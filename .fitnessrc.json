@@ -1,10 +1,10 @@
 {
+  "agentAccounts": ["json-claude-bot"],
   "policy": "external",
   "checkVersions": {
     "*": "v1"
   },
   "duplicateCode": {
     "packageJsonProperties": ["exports", "files", "main", "peerDependencies", "publishConfig", "scripts"]
-  },
-  "agentAccounts": ["json-claude-bot"]
+  }
 }
