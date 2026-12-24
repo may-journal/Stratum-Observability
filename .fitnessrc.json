@@ -1,4 +1,5 @@
 {
+  "agentAccounts": ["json-claude-bot"],
   "policy": "external",
   "checkVersions": {
     "*": "v1"
